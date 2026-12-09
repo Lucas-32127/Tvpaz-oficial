@@ -1,5 +1,5 @@
 const DEFAULT_ADM_EMAIL = "subcomissaomusicapaz@gmail.com";
-const DEFAULT_ADM_PASS_HASH = "fecc76eaa09c18cc8db0563022d1b07f16f73ef4e5fd29ae5f13a778ba92b14f";
+const DEFAULT_ADM_PASS_HASH = "442b3a897044a31c7cffbc99014bad6cb192964cf090b82940af32bbc1746ace";
 const TVPAZ_WHATSAPP_NUMBER = "244937444722";
 
 const defaultVideos = [

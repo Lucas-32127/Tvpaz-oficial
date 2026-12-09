@@ -1,0 +1,26 @@
+{
+  "id": "com.tvpazangola.app",
+  "name": "TV Paz Angola — Levando Esperança, Fé e Amor a Todos!",
+  "short_name": "TV Paz Angola",
+  "description": "Promovendo e valorizando a arte gospel, em especial no canto coral, jornalismo e produção de eventos corais.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#1e1008",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

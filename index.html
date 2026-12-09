@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1e1008">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <title>TV Paz Angola — Levando Esperança, Fé e Amor a Todos!</title>
+</head>
+<body>
+
+<header>
+    <div class="brand" onclick="switchTab('inicio')">
+        <div class="brand-avatar">
+            <img src="logo.png" alt="Logótipo TV Paz Angola" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./logo.png';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='https://raw.githubusercontent.com/Lucas-32127/TVPAZ/main/logo.png';}">
+        </div>
+        <div class="brand-info">
+            <h1>TV Paz Angola</h1>
+            <span>Esperança, Fé e Amor</span>
+        </div>
+    </div>
+    <div class="header-actions">
+        <button type="button" class="live-pill" onclick="switchTab('lives')">
+            <span class="live-dot"></span> LIVES
+        </button>
+        <button type="button" class="circle-btn" id="btn-theme" onclick="toggleTheme()" title="Tema">🌙</button>
+        <a class="circle-btn wa" href="https://wa.me/244937444722?text=Paz%20do%20Senhor%20TV%20Paz%20Angola!%20Gostaria%20de%20entrar%20em%20contacto." target="_blank" rel="noopener" title="WhatsApp TV Paz Angola">💬</a>
+        <button type="button" class="circle-btn" id="btn-menu" onclick="toggleNavDrawer()" title="Menu">☰</button>
+    </div>
+</header>
+
+<div id="nav-drawer" class="nav-drawer">
+    <button onclick="switchTab('inicio'); toggleNavDrawer(false)">🏠 Início & Vídeos</button>
+    <button onclick="switchTab('lives'); toggleNavDrawer(false)">🖼️ Galeria, Lives & Sobre</button>
+    <button onclick="switchTab('agenda'); toggleNavDrawer(false)">📅 Agenda & Cobertura</button>
+    <button onclick="switchTab('adm'); toggleNavDrawer(false)">🔒 Painel ADM</button>
+</div>
+
+<div id="inicio" class="section active">
+    <section class="hero-editorial">
+        <div class="hero-inner">
+            <div class="hero-top-grid">
+                <div class="hero-logo-ring">
+                    <img src="logo.png" alt="TV Paz Angola" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./logo.png';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='https://raw.githubusercontent.com/Lucas-32127/TVPAZ/main/logo.png';}">
+                </div>
+                <div>
+                    <div class="hero-eyebrow">ARTE GOSPEL • CANTO CORAL • JORNALISMO & EVENTOS</div>
+                    <h2 class="hero-headline">
+                        TV Paz Angola
+                        <span class="hero-motto">LEVANDO ESPERANÇA, FÉ E AMOR A TODOS!</span>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="hero-story-card">
+                <div class="hero-quote">
+                    “O canal que leva o evangelho até a sua casa” — promovendo e valorizando a arte gospel, em especial no canto coral.
+                </div>
+                <p class="hero-desc">
+                    Para além do trabalho jornalístico e cobertura cristã, a TV Paz Angola atua na produção de eventos de grupos corais, concertos, tardes musicais e transmissões ao vivo.
+                </p>
+            </div>
+
+            <div class="pillars-row">
+                <span class="pillar-tag">🎶 Canto Coral & Arte Gospel</span>
+                <span class="pillar-tag">🎤 Produção de Eventos Corais</span>
+                <span class="pillar-tag">📰 Jornalismo & Reportagens</span>
+                <span class="pillar-tag">📡 Lives YouTube & Facebook</span>
+            </div>
+
+            <div class="social-hub-row">
+                <a class="social-card-btn btn-fb" href="https://www.facebook.com/Utukayani" target="_blank" rel="noopener">
+                    📘 Facebook (Utukayani)
+                </a>
+                <a class="social-card-btn btn-yt" href="https://youtube.com/@tvpaz-angola" target="_blank" rel="noopener">
+                    ▶️ Canal YouTube
+                </a>
+            </div>
+
+            <div class="hero-meta">
+                <span>📍 Camama, Luanda — Angola</span>
+                <span>📞 937 444 722 (+244)</span>
+            </div>
+        </div>
+    </section>
+
+    <div style="padding: 0 16px;">
+        <div class="live-box">
+            <div class="live-header">
+                <strong id="player-now-title">▶ Em Destaque: Coro Conservatório Baptista — IEBA</strong>
+                <span style="font-size:0.72rem;color:#eddcc7;">TV Paz Angola</span>
+            </div>
+            <div class="video-frame-wrap" id="player-stage">
+                <iframe id="main-player" src="https://www.youtube.com/embed/rXapaq7vlv4" title="TV Paz Angola Player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="live-actions">
+                <span id="player-status-note" style="font-size:0.78rem;color:var(--brand-muted);text-align:left;">Selecione um vídeo ou item da galeria para assistir aqui ou abra nas redes.</span>
+                <a id="player-ext-link" href="https://www.facebook.com/Utukayani" target="_blank" rel="noopener" class="btn-ext">Facebook ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterVideos('Todos', this)">Todos</button>
+        <button class="cat-btn" onclick="filterVideos('Canto Coral', this)">Canto Coral</button>
+        <button class="cat-btn" onclick="filterVideos('Produção de Eventos', this)">Produção de Eventos</button>
+        <button class="cat-btn" onclick="filterVideos('Jornalismo', this)">Jornalismo</button>
+        <button class="cat-btn" onclick="filterVideos('Missões', this)">Missões</button>
+    </div>
+
+    <div class="section-title">
+        <span>Produções, Reportagens & Vídeos</span>
+        <span id="videos-count" style="font-size:0.78rem;color:var(--brand-muted);font-weight:700;">0 vídeos</span>
+    </div>
+
+    <div class="videos-grid" id="videos-list"></div>
+</div>
+
+<div id="lives" class="section">
+    <div class="container">
+        <div class="box">
+            <h3 style="margin-bottom:6px;">🖼️ Galeria de Ficheiros & Links</h3>
+            <p style="font-size:0.84rem;color:var(--brand-muted);">
+                Fotos, vídeos, ficheiros e links partilhados no portal. Pode adicionar novos itens diretamente ou através do Painel ADM.
+            </p>
+            <div class="gallery-grid" id="gallery-list"></div>
+        </div>
+
+        <div class="box">
+            <h3 style="margin-bottom:6px;">🎼 Identidade & Atuação — TV Paz Angola</h3>
+            <p style="font-size:0.86rem;color:var(--brand-muted);">
+                A <strong>TV Paz Angola</strong> tem como missão <strong>promover e valorizar a arte gospel, em especial no canto coral</strong>. Além do trabalho jornalístico e de comunicação cristã, trabalhamos na <strong>produção de eventos de grupos corais</strong>, concertos, tardes musicais e transmissões ao vivo.
+            </p>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <h4>🎶 Valorização do Canto Coral</h4>
+                    <p>Divulgação de coros, conservatórios, tardes musicais e repertórios de música sacra e gospel em Angola.</p>
+                </div>
+                <div class="service-card">
+                    <h4>🎤 Produção de Eventos Corais</h4>
+                    <p>Organização, direção artística, som, gravação multicâmara e promoção de concertos e festivais corais.</p>
+                </div>
+                <div class="service-card">
+                    <h4>📰 Jornalismo & Reportagens</h4>
+                    <p>Cobertura jornalística de atividades eclesiásticas, entrevistas com maestros, coralistas e líderes.</p>
+                </div>
+                <div class="service-card">
+                    <h4>🔴 Transmissões ao Vivo (Lives)</h4>
+                    <p>Difusão em tempo real no YouTube e Facebook para levar esperança, fé e amor a todos.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="box">
+            <h3 style="margin-bottom:6px;">🔴 Canais Oficiais & Contacto</h3>
+            <p style="font-size:0.85rem;color:var(--brand-muted);margin-bottom:14px;">
+                Acompanhe as transmissões ao vivo ou solicite cobertura jornalística e produção de eventos:
+            </p>
+
+            <div style="display:grid;gap:12px;">
+                <div style="padding:14px;border:1px solid var(--brand-border);border-radius:12px;background:var(--brand-cream);text-align:left;">
+                    <div style="font-weight:800;font-size:0.95rem;margin-bottom:4px;">📘 Facebook Oficial — TV Paz Angola (Utukayani)</div>
+                    <p style="font-size:0.8rem;color:var(--brand-muted);margin-bottom:10px;">
+                        Lives de concertos corais, cultos, reportagens rápidas e novidades da música gospel.
+                    </p>
+                    <a href="https://www.facebook.com/Utukayani" target="_blank" rel="noopener" class="btn-watch">Abrir Facebook Oficial ↗</a>
+                </div>
+
+                <div style="padding:14px;border:1px solid var(--brand-border);border-radius:12px;background:var(--brand-cream);text-align:left;">
+                    <div style="font-weight:800;font-size:0.95rem;margin-bottom:4px;">▶️ YouTube Oficial — @tvpaz-angola</div>
+                    <p style="font-size:0.8rem;color:var(--brand-muted);margin-bottom:10px;">
+                        Acervo de apresentações corais, tardes musicais e reportagens completas.
+                    </p>
+                    <a href="https://youtube.com/@tvpaz-angola" target="_blank" rel="noopener" class="btn-watch">Abrir Canal YouTube ↗</a>
+                </div>
+
+                <div style="padding:14px;border:1px solid var(--brand-border);border-radius:12px;background:var(--brand-cream);text-align:left;">
+                    <div style="font-weight:800;font-size:0.95rem;margin-bottom:4px;">💬 Contacto Direto — 937 444 722</div>
+                    <p style="font-size:0.8rem;color:var(--brand-muted);margin-bottom:10px;">
+                        Fale connosco via WhatsApp para cobertura jornalística e produção de eventos corais.
+                    </p>
+                    <a href="https://wa.me/244937444722?text=Ol%C3%A1%20TV%20Paz%20Angola!%20Gostaria%20de%20informações%20sobre%20cobertura%20ou%20produ%C3%A7%C3%A3o%20de%20evento%20coral." target="_blank" rel="noopener" class="btn-watch" style="background:var(--brand-wa);color:#fff;border:none;">Contactar no WhatsApp ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="agenda" class="section">
+    <div class="container">
+        <div class="box">
+            <h3 style="margin-bottom:6px;">🎥 Solicitar Cobertura de Atividade</h3>
+            <p style="font-size:0.82rem;color:var(--brand-muted);margin-bottom:14px;">
+                Preencha os dados da sua atividade, coro, igreja ou evento. O pedido será arquivado no sistema e enviado diretamente para o WhatsApp da TV Paz Angola.
+            </p>
+
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label>Nome do Responsável / Solicitante *</label>
+                    <input type="text" id="cov-name" placeholder="Ex: António Manuel">
+                </div>
+                <div class="form-group">
+                    <label>Telefone / WhatsApp *</label>
+                    <input type="tel" id="cov-phone" placeholder="Ex: 923 000 000">
+                </div>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label>Tipo de Atividade / Serviço *</label>
+                    <select id="cov-type">
+                        <option value="Cobertura Jornalística & Reportagem">Cobertura Jornalística & Reportagem</option>
+                        <option value="Concerto / Tarde Musical Coral">Concerto / Tarde Musical Coral</option>
+                        <option value="Transmissão ao Vivo (Live)">Transmissão ao Vivo (Live)</option>
+                        <option value="Produção Completa de Evento">Produção Completa de Evento</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Data e Hora Previstas *</label>
+                    <input type="text" id="cov-date" placeholder="Ex: 15/12/2026 às 15h00">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Organização / Coro / Igreja & Localização *</label>
+                <input type="text" id="cov-location" placeholder="Ex: Coro Bethel — Camama, Luanda">
+            </div>
+
+            <div class="form-group">
+                <label>Detalhes da Atividade</label>
+                <textarea id="cov-details" rows="3" placeholder="Descreva o programa, número de participantes, necessidades de som/vídeo ou observações..."></textarea>
+            </div>
+
+            <button type="button" class="btn-wa-send" onclick="submitCoverageRequest()">
+                📲 Arquivar e Enviar Pedido no WhatsApp
+            </button>
+            <p id="cov-feedback" style="font-size:0.8rem;font-weight:700;color:var(--brand-wa);margin-top:10px;display:none;text-align:left;">
+                Pedido arquivado com sucesso! A abrir o WhatsApp...
+            </p>
+        </div>
+
+        <div class="box">
+            <h3 style="margin-bottom:10px;">📅 Agenda de Eventos Corais & Atividades</h3>
+            <div id="events-list"></div>
+        </div>
+    </div>
+</div>
+
+<div id="adm" class="section">
+    <div class="container">
+        <div id="adm-login-box" class="box">
+            <h3 style="margin-bottom:6px;">🔒 Acesso Restrito — Painel ADM TV Paz Angola</h3>
+            <p style="font-size:0.82rem;color:var(--brand-muted);margin-bottom:14px;">
+                Introduza o e-mail e a senha de administração para gerir pedidos de cobertura, vídeos, galeria, links e eventos.
+            </p>
+            <div class="form-group">
+                <label>E-mail de Administração</label>
+                <input type="email" id="adm-email" placeholder="Introduza o e-mail ADM" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" id="adm-pass" placeholder="Introduza a senha" autocomplete="current-password">
+            </div>
+            <button type="button" class="btn-primary" onclick="loginAdm()">Entrar no Painel ADM</button>
+            <p id="adm-error" style="color:var(--brand-live);font-size:0.8rem;font-weight:700;margin-top:10px;display:none;text-align:left;">
+                E-mail ou senha incorretos. Tente novamente.
+            </p>
+        </div>
+
+        <div id="adm-dashboard" style="display:none;">
+            <div class="box">
+                <div class="adm-bar">
+                    <div style="text-align:left;">
+                        <strong style="font-size:0.95rem;">✅ Sessão ADM Ativa</strong>
+                        <div style="font-size:0.75rem;color:var(--brand-muted);" id="adm-logged-user">subcomissaomusicapaz@gmail.com</div>
+                    </div>
+                    <button type="button" class="btn-danger" onclick="logoutAdm()">Terminar Sessão</button>
+                </div>
+
+                <h3 style="margin-bottom:6px;">📋 Pedidos de Cobertura Arquivados</h3>
+                <p style="font-size:0.78rem;color:var(--brand-muted);margin-bottom:10px;">
+                    Histórico de solicitações de cobertura e produção enviadas pelos clientes.
+                </p>
+                <div id="adm-coverage-list"></div>
+            </div>
+
+            <div class="box">
+                <h3 style="margin-bottom:6px;">🖼️ Adicionar Ficheiro na Galeria & Link</h3>
+                <p style="font-size:0.78rem;color:var(--brand-muted);margin-bottom:12px;">
+                    Escolha um ficheiro do dispositivo (imagem, vídeo ou documento) e/ou insira um link externo.
+                </p>
+                <div class="form-group">
+                    <label>Título do Item da Galeria / Link</label>
+                    <input type="text" id="gal-title" placeholder="Ex: Ensaio Geral do Coro / Cartaz Oficial">
+                </div>
+                <div class="form-group">
+                    <label>Ficheiro (Imagem, Vídeo ou Documento)</label>
+                    <input type="file" id="gal-file" accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip">
+                </div>
+                <div class="form-group">
+                    <label>Link (Opcional — YouTube, Facebook, Drive ou Website)</label>
+                    <input type="url" id="gal-url" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Descrição / Nota</label>
+                    <textarea id="gal-desc" rows="2" placeholder="Detalhes sobre o ficheiro ou link..."></textarea>
+                </div>
+                <button type="button" class="btn-primary" onclick="addGalleryItem()">Guardar na Galeria</button>
+            </div>
+
+            <div class="box">
+                <h3 style="margin-bottom:6px;">⚙️ Publicar Vídeo, Live ou Reportagem</h3>
+                <div class="form-group">
+                    <label>Título do Vídeo / Transmissão</label>
+                    <input type="text" id="vid-title" placeholder="Ex: Concerto Coral — TV Paz Angola">
+                </div>
+                <div class="form-group">
+                    <label>Plataforma</label>
+                    <select id="vid-platform">
+                        <option value="YouTube">YouTube</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Ficheiro / Link">Ficheiro / Link</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select id="vid-cat">
+                        <option value="Canto Coral">Canto Coral</option>
+                        <option value="Produção de Eventos">Produção de Eventos</option>
+                        <option value="Jornalismo">Jornalismo</option>
+                        <option value="Missões">Missões</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Link do Vídeo (YouTube, Facebook ou Link direto)</label>
+                    <input type="url" id="vid-url" placeholder="https://www.youtube.com/watch?v=... ou https://...">
+                </div>
+                <div class="form-group">
+                    <label>Ficheiro de Vídeo / Capa (Opcional)</label>
+                    <input type="file" id="vid-file" accept="video/*,image/*">
+                </div>
+                <div class="form-group">
+                    <label>Resumo da Atividade</label>
+                    <textarea id="vid-desc" rows="2" placeholder="Descrição do coro, reportagem ou evento produzido..."></textarea>
+                </div>
+                <button type="button" class="btn-primary" onclick="addVideoItem()">Publicar no Portal TV Paz Angola</button>
+            </div>
+
+            <div class="box">
+                <h3 style="margin-bottom:10px;">➕ Adicionar Evento na Agenda</h3>
+                <div class="form-group">
+                    <label>Data / Horário</label>
+                    <input type="text" id="ev-date" placeholder="Ex: Domingo • 15h00">
+                </div>
+                <div class="form-group">
+                    <label>Título do Evento / Produção Coral</label>
+                    <input type="text" id="ev-title" placeholder="Ex: Encontro de Grupos Corais">
+                </div>
+                <div class="form-group">
+                    <label>Local</label>
+                    <input type="text" id="ev-place" placeholder="Ex: Camama, Luanda — Angola">
+                </div>
+                <button type="button" class="btn-primary" onclick="addEventItem()">Adicionar à Agenda</button>
+            </div>
+
+            <div class="box">
+                <h3 style="margin-bottom:8px;">🗂️ Gerir Galeria & Vídeos Publicados</h3>
+                <div id="adm-gallery-manage" style="margin-bottom:14px;"></div>
+                <div id="adm-videos-manage"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-card">
+        <div class="footer-top">
+            <div class="footer-logo">
+                <img src="logo.png" alt="TV Paz Angola" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./logo.png';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='https://raw.githubusercontent.com/Lucas-32127/TVPAZ/main/logo.png';}">
+            </div>
+            <div>
+                <div class="footer-brand-title">TV Paz Angola</div>
+                <div class="footer-brand-sub">Levando Esperança, Fé e Amor a Todos!</div>
+            </div>
+        </div>
+        <p class="footer-copy">
+            Promoção e valorização da arte gospel e do canto coral, jornalismo cristão, transmissões ao vivo e produção de eventos corais em Angola.
+        </p>
+
+        <div class="footer-socials">
+            <a class="footer-social-link" href="https://www.facebook.com/Utukayani" target="_blank" rel="noopener">
+                📘 Facebook (Utukayani)
+            </a>
+            <a class="footer-social-link" href="https://youtube.com/@tvpaz-angola" target="_blank" rel="noopener">
+                ▶️ YouTube (@tvpaz-angola)
+            </a>
+            <a class="footer-social-link" href="https://wa.me/244937444722?text=Paz%20do%20Senhor%20TV%20Paz%20Angola!" target="_blank" rel="noopener">
+                💬 WhatsApp (937 444 722)
+            </a>
+        </div>
+
+        <div class="footer-bottom-meta">
+            <span>📍 Camama, Luanda — Angola</span>
+            <span>© TV Paz Angola</span>
+        </div>
+    </div>
+</footer>
+
+<nav class="bottom-bar">
+    <button id="nav-inicio" class="active" onclick="switchTab('inicio')"><span>🏠</span><span>Início</span></button>
+    <button id="nav-lives" onclick="switchTab('lives')"><span>🖼️</span><span>Galeria & Lives</span></button>
+    <button id="nav-agenda" onclick="switchTab('agenda')"><span>📅</span><span>Agenda</span></button>
+    <button id="nav-adm" onclick="switchTab('adm')"><span>🔒</span><span>ADM</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,12 +1,12 @@
-const CACHE_NAME = "tvpaz-angola-v7";
+const CACHE_NAME = "tvpaz-angola-oficial-v10";
 const ASSETS = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./app.js",
-  "./manifest.json",
-  "./logo.png",
-  "./icon-192.png"
+  "/Tvpaz-oficial/",
+  "/Tvpaz-oficial/index.html",
+  "/Tvpaz-oficial/style.css",
+  "/Tvpaz-oficial/app.js",
+  "/Tvpaz-oficial/manifest.json",
+  "/Tvpaz-oficial/sw.js",
+  "/Tvpaz-oficial/logo.png"
 ];
 
 self.addEventListener("install", (event) => {
